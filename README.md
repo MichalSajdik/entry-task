@@ -2,21 +2,21 @@
 > **The repository**
 > A React scaffold built on Vite with TypeScript. There is no backend
 > prepared — that's up to you.
->
-> **The app**<br>
-> This is what you will build: open `prototype/index.html` in your browser — a
-> clickable preview with mocked data, handed over the same way our product team
-> hands work to us.
->
-> **Use of AI**
-> We advise you to use AI tools (Claude, Copilot, Cursor, …) — we do, daily.
-> But submit only code you own: in the interview you will extend this exact
-> project live.
->
-> **Scope & quality**
-> Build exactly what's listed — nothing more. No extra features, no
-> over-engineering. We grade quality, not quantity: show us the best code you
-> can write.
+
+**The app**<br/>
+This is what you will build: open `prototype/index.html` in your browser — a
+clickable preview with mocked data, handed over the same way our product team
+hands work to us.
+
+**Use of AI** <br/>
+We advise you to use AI tools (Claude, Copilot, Cursor, …) — we do, daily.
+But submit only code you own: in the interview you will extend this exact
+project live.
+
+**Scope & quality** <br/>
+Build exactly what's listed — nothing more. No extra features, no
+over-engineering. We grade quality, not quantity: show us the best code you
+can write.
 
 ![Zentask](./src/assets/readme/banner.png)
 
