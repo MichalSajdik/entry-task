@@ -1,0 +1,36 @@
+security:
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+
+    providers:
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: username
+
+    firewalls:
+        main:
+            lazy: true
+            provider: app_user_provider
+            entry_point: App\Security\JsonAuthHandler
+            json_login:
+                check_path: api_login
+                username_path: username
+                password_path: password
+                success_handler: App\Security\JsonAuthHandler
+                failure_handler: App\Security\JsonAuthHandler
+            logout:
+                path: api_logout
+
+    access_control:
+        - { path: ^/api/(auth/(login|register)|doc), roles: PUBLIC_ACCESS }
+        - { path: ^/api, roles: IS_AUTHENTICATED_FULLY }
+
+when@test:
+    security:
+        password_hashers:
+            Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
+                algorithm: auto
+                cost: 4
+                time_cost: 3
+                memory_cost: 10

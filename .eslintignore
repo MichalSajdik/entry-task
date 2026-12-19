@@ -50,3 +50,6 @@ Thumbs.db
 *.generated.stories.tsx
 
 prototype
+
+# PHP backend (own toolchain)
+backend

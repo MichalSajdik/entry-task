@@ -1,5 +1,57 @@
 {
   "app.title": "Zentask",
   "app.description": "Zentask — full-stack entry task.",
-  "welcome.message": "Welcome to Zentask"
+
+  "common.back": "Back",
+  "common.retry": "Try again",
+  "common.loading": "Loading…",
+
+  "error.generic": "Something went wrong. Please try again.",
+  "error.network": "Could not reach the server. Check your connection and try again.",
+
+  "auth.username": "Username",
+  "auth.password": "Password",
+  "auth.mandatory": "The field is mandatory",
+  "auth.showPassword": "Show password",
+  "auth.hidePassword": "Hide password",
+  "auth.logout": "Log out",
+
+  "login.title": "It’s good to have you back!",
+  "login.intro": "Welcome to our secure portal! To access the full functionality of our app, kindly provide your credentials below. Your privacy is our priority.",
+  "login.submit": "Log in",
+  "login.switchPrompt": "Don’t have an account?",
+  "login.switchLink": "Register",
+
+  "register.title": "Create your account!",
+  "register.intro": "Welcome to Zentask! Pick a username and password to start organising your tasks.",
+  "register.submit": "Register",
+  "register.switchPrompt": "Already have an account?",
+  "register.switchLink": "Log in",
+
+  "todos.greeting": "Hello {{name}}!",
+  "todos.add": "Add task",
+  "todos.todo": "To-do",
+  "todos.completed": "Completed",
+  "todos.emptyTitle": "You are amazing!",
+  "todos.emptyText": "There is no more task to do.",
+  "todos.toggle": "Toggle {{title}}",
+  "todos.actions": "More actions for {{title}}",
+
+  "todo.complete": "Complete",
+  "todo.incomplete": "Mark as incomplete",
+  "todo.markCompleted": "Mark as completed",
+  "todo.edit": "Edit",
+  "todo.delete": "Delete",
+  "todo.noDescription": "No description.",
+
+  "form.newTitle": "New task",
+  "form.name": "Task name",
+  "form.description": "Description (Optional)",
+  "form.create": "Create task",
+  "form.save": "Save changes",
+  "form.cancel": "Cancel",
+  "form.discard": "Discard changes",
+
+  "notFound.title": "Page not found",
+  "notFound.link": "Back to your tasks"
 }

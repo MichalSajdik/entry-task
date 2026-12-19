@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: zentask
+      POSTGRES_USER: zentask
+      POSTGRES_PASSWORD: zentask
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'zentask', '-d', 'zentask']
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  backend:
+    build: ./backend
+    ports:
+      - '8000:8000'
+    environment:
+      APP_ENV: dev
+      APP_SECRET: change-me-in-production
+      DATABASE_URL: postgresql://zentask:zentask@db:5432/zentask?serverVersion=16&charset=utf8
+      TODO_KEY_PREFIX: ZEN
+      TODO_KEY_DIGITS: 5
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

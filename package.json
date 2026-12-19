@@ -18,12 +18,15 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "@chakra-ui/react": "^3.38.0",
+    "@emotion/react": "^11.14.0",
     "i18next": "^25.6.0",
     "i18next-browser-languagedetector": "^8.2.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-helmet-async": "^2.0.5",
-    "react-i18next": "^16.2.3"
+    "react-i18next": "^16.2.3",
+    "react-router-dom": "^7.18.8"
   },
   "overrides": {
     "typescript": "^5.9.3",
@@ -49,6 +52,7 @@
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.15",
     "@types/jest": "^29.5.14",
     "@types/node": "^22.15.1",
     "@types/react": "^19.0.10",

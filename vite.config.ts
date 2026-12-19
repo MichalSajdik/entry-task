@@ -9,6 +9,10 @@ export default defineConfig({
       },
     }),
   ],
+  server: {
+    // Same-origin API calls: the session cookie works without CORS or SameSite tweaks.
+    proxy: {'/api': 'http://localhost:8000'},
+  },
   build: {
     outDir: 'build',
   },

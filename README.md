@@ -81,3 +81,52 @@ Make sure every box ticks — on a clean machine, not just yours:
 Feel free to update the README with any notes, feedback or comments.
 
 **That's it! Good luck!**
+
+## Submission notes
+
+### Run it
+
+```bash
+docker compose up        # PHP backend + PostgreSQL on http://localhost:8000 (migrations run on start)
+npm install && npm start # frontend on http://localhost:5173, proxies /api to the backend
+```
+
+Backend tests (PHPUnit, run inside the container against a separate `zentask_test` database):
+
+```bash
+docker compose exec backend composer test
+```
+
+### API and OpenAPI schema
+
+- Interactive docs (Swagger UI): http://localhost:8000/api/doc
+- Raw schema: http://localhost:8000/api/doc.json
+- Committed copy: [`backend/openapi.json`](./backend/openapi.json). Regenerate it with
+  `docker compose exec -T backend php bin/console nelmio:apidoc:dump --format=json`.
+
+### Decisions
+
+- **Stack**: PHP 8.4, Symfony 7.4, Doctrine ORM, PostgreSQL 16, served by FrankenPHP. Relational data,
+  per-user uniqueness and row locking are exactly what Postgres is good at.
+- **Auth**: Symfony Security `json_login` with a server-side session in an `HttpOnly`, `SameSite=Lax`
+  cookie. Nothing is stored in `localStorage`. State-changing endpoints only accept JSON, and the Vite
+  proxy keeps the frontend and the API on one origin, so no CORS setup is needed. A CSRF token was
+  not added.
+- **Todo keys** (`ZEN00001`): prefix and digit count come from `TODO_KEY_PREFIX` / `TODO_KEY_DIGITS`
+  (see `docker-compose.yml`). The key is generated in application code by `TodoKeyGenerator`: the
+  counter is `users.last_todo_number`, incremented while the user row is locked
+  (`SELECT … FOR UPDATE`), so concurrent creates cannot collide. Because the counter only grows, a
+  key is never reused after a todo is deleted. Uniqueness per user is also enforced by a unique index.
+- **Isolation**: every todo query is scoped to the signed-in user; someone else's todo is a `404`.
+- **Frontend**: Chakra UI v3 (as recommended in the prototype hand-off notes) with the tokens from
+  `src/theme/tokens.ts`. Requests go through `src/api/client.ts`; `useAsync` provides loading, error
+  and success states, failed mutations show a toast.
+- **`tsconfig.json`**: `moduleResolution` is `bundler` (and `module` is `esnext`) because Chakra UI v3
+  and React Router 7 ship types through package `exports`, which the previous `node` setting cannot read.
+- **APP_ENV**: the compose file runs the backend in `dev` mode so that the test suite can run in the
+  same container. Change `APP_ENV` and `APP_SECRET` for a real deployment.
+
+### Out of scope
+
+Pagination, search, password reset, separate .env file,  CSRF tokens and a todo-delete confirmation are not built: the brief
+did not ask for them.

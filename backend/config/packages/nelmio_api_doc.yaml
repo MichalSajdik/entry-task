@@ -1,0 +1,52 @@
+nelmio_api_doc:
+    documentation:
+        info:
+            title: Zentask API
+            description: REST API of the Zentask todo app. Authentication is a session cookie set by login/register.
+            version: 1.0.0
+        components:
+            securitySchemes:
+                sessionCookie:
+                    type: apiKey
+                    in: cookie
+                    name: PHPSESSID
+        security:
+            - sessionCookie: []
+        paths:
+            /api/auth/login:
+                post:
+                    tags: [Auth]
+                    summary: Sign in (sets the session cookie)
+                    security: []
+                    requestBody:
+                        required: true
+                        content:
+                            application/json:
+                                schema:
+                                    type: object
+                                    required: [username, password]
+                                    properties:
+                                        username: {type: string}
+                                        password: {type: string}
+                    responses:
+                        '200':
+                            description: Signed in
+                            content:
+                                application/json:
+                                    schema:
+                                        type: object
+                                        properties:
+                                            username: {type: string}
+                        '401':
+                            description: Invalid credentials
+            /api/auth/logout:
+                post:
+                    tags: [Auth]
+                    summary: Sign out (ends the session)
+                    responses:
+                        '204':
+                            description: Signed out
+    areas:
+        default:
+            path_patterns:
+                - ^/api(?!/doc)
